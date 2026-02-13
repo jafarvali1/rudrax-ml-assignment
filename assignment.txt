@@ -1,0 +1,137 @@
+Machine Learning Assignment
+News Category Classification using Transformers
+
+Dataset
+Dataset Name
+News Category Dataset (HuffPost)
+Dataset Link (Required)
+https://www.kaggle.com/datasets/rmisra/news-category-dataset
+Dataset Description
+● ~210,000 news headlines and short descriptions
+● Each record is labeled with a news category
+● Categories include: Politics, Business, Sports, Entertainment, Health, Tech, etc.
+● Data is provided in JSON format
+
+Problem Statement
+Build a machine learning system that predicts the news category given a news headline
+and short description, and expose the prediction via a backend API.
+
+Task Requirements
+1 Data Preparation
+● Load the dataset from Kaggle
+● Combine headline + short_description as the input text
+● Encode category labels properly
+● Split data into training and validation sets
+
+2 Model Selection
+Use a pretrained transformer model from Hugging Face.
+Recommended (choose one):
+● distilbert-base-uncased
+● bert-base-uncased
+Hugging Face Models:
+https://huggingface.co/models
+
+3 Tokenization
+● Use the corresponding Hugging Face tokenizer
+● Handle padding and truncation
+● Reasonable max sequence length (e.g. 128 or 256)
+
+4 Model Training (Fine-Tuning)
+● Fine-tune the model for multi-class text classification
+● You may use:
+○ Hugging Face Trainer, or
+○ A custom PyTorch training loop
+
+5 Evaluation
+Report the following metrics on the validation set:
+● Accuracy
+● F1-score (macro or weighted)
+(Optional but encouraged)
+● Confusion matrix
+
+Backend Application Requirement (IMPORTANT)
+Candidates must demonstrate that they understand how to wrap an ML model with a
+backend service.
+
+6 Backend API
+● Build a simple backend application (preferred: FastAPI or Flask)
+
+The backend should expose one inference endpoint, for example:
+POST /predict
+Request Body:
+{
+"text": "News headline or short article text"
+}
+
+Response Body:
+{
+"predicted_category": "Business",
+"confidence": 0.87
+}
+
+The backend API should:
+● Accept input text as a string
+● Run the trained ML model for inference
+● Return the predicted category and confidence
+
+7 Database Requirement (SQLite)
+The backend must persist inference data using SQLite.
+Database Requirements:
+● Use SQLite as the database
+● Create a table that stores:
+○ Input text (received by the API)
+○ Model output (predicted category)
+○ Confidence score (optional but recommended)
+○ Timestamp (optional)
+
+Example Table Structure (logical):
+● id
+● input_text
+● predicted_category
+● confidence
+● created_at
+
+The database is only required to store inference requests, not training data.
+
+Deliverables
+Candidates must submit a GitHub repository containing:
+1. Model training code (train.py or notebook)
+2. Backend application code
+3. SQLite database setup or initialization logic
+4. Inference endpoint implementation
+5. README.md including:
+○ Dataset link
+○ Model used
+○ How to train the model
+○ How to run the backend API
+○ How the database is structured
+
+Expected Time Commitment
+6–8 hours
+This task is scoped to:
+● Be achievable for mid-level engineers
+● Test real-world ML + backend skills
+● Avoid unnecessary complexity
+
+Evaluation Criteria
+Area What We Look For
+Data handling Correct preprocessing & splits
+Model usage Proper transformer fine-tuning
+Training Sensible hyperparameters
+Metrics Correct evaluation
+Code quality Readable, modular
+Documentation Clear & reproducible
+
+Bonus (Optional – Not Required)
+● Try a second pretrained model
+● Add early stopping
+● Plot training/validation loss
+● Simple FastAPI inference endpoint
+
+Restrictions
+● Do not use paid APIs or proprietary datasets
+● Do not use AutoML tools
+● All resources must be free and reproducible
+
+Submission Instructions
+Share the GitHub repository link via email or the hiring portal before the deadline.

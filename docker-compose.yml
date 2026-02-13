@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  # API Service
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: news-classification-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount model directory (read-only for production)
+      - ./models:/app/models:ro
+      # Mount database (read-write)
+      - ./inference.db:/app/inference.db
+      # Mount data directory (optional, for testing)
+      - ./data:/app/data:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MODEL_PATH=models/best_model
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - ml-network
+
+  # Optional: Training service (run once to train the model)
+  trainer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: news-classification-trainer
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python3 src/train.py
+    profiles:
+      - training
+    networks:
+      - ml-network
+
+  # Optional: Data preparation service (run once to prepare data)
+  data-prep:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: news-classification-data-prep
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python3 src/data_preparation.py
+    profiles:
+      - setup
+    networks:
+      - ml-network
+
+networks:
+  ml-network:
+    driver: bridge
+
+volumes:
+  model-data:
+  inference-db:
